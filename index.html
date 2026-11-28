@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardioPredict - Évaluation du risque cardiaque</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Accueil CardioPredict">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78a5.5 5.5 0 0 0 1.06-8.84Z"/><path d="M3.22 12h4.1l1.66-3.5 3.1 7 2.15-4.5h6.55"/></svg>
+      </span>
+      <span>CardioPredict</span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav-item active" href="#">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Évaluation</span>
+      </a>
+      <a class="nav-item" href="#historique">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        <span>Historique</span>
+      </a>
+      <a class="nav-item" href="#comparaison">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/><path d="M16 9l6-6"/><path d="M17 3h5v5"/></svg>
+        <span>Comparaison</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      Modèle actif
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">NOUVELLE ÉVALUATION</p>
+        <h1>Évaluation du risque cardiaque</h1>
+      </div>
+      <button class="profile" type="button" aria-label="Ouvrir le profil">
+        <span>AP</span>
+        <div>
+          <strong>Utilisateur</strong>
+          <small>Médecin</small>
+        </div>
+      </button>
+    </header>
+
+    <div class="content">
+      <section class="form-card" aria-labelledby="patient-title">
+        <div class="section-heading">
+          <div>
+            <span class="step">01</span>
+            <h2 id="patient-title">Informations du patient</h2>
+          </div>
+          <span class="required-note">Tous les champs sont nécessaires</span>
+        </div>
+
+        <form id="patient-form">
+          <div class="form-grid">
+            <label class="field">
+              <span>Âge <small>ans</small></span>
+              <input type="number" name="age" min="18" max="100" value="52" required>
+            </label>
+
+            <label class="field">
+              <span>Sexe</span>
+              <select name="sex" required>
+                <option value="1">Homme</option>
+                <option value="0">Femme</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Douleur thoracique</span>
+              <select name="cp" required>
+                <option value="0">Angine typique</option>
+                <option value="1">Angine atypique</option>
+                <option value="2">Douleur non angineuse</option>
+                <option value="3">Sans douleur</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Tension au repos <small>mm Hg</small></span>
+              <input type="number" name="trestbps" min="80" max="220" value="130" required>
+            </label>
+
+            <label class="field">
+              <span>Cholestérol <small>mg/dl</small></span>
+              <input type="number" name="chol" min="100" max="600" value="230" required>
+            </label>
+
+            <label class="field">
+              <span>Glycémie à jeun</span>
+              <select name="fbs" required>
+                <option value="0">Inférieure à 120 mg/dl</option>
+                <option value="1">Supérieure à 120 mg/dl</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>ECG au repos</span>
+              <select name="restecg" required>
+                <option value="0">Normal</option>
+                <option value="1">Anomalie du segment ST-T</option>
+                <option value="2">Hypertrophie ventriculaire</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Fréquence maximale <small>bpm</small></span>
+              <input type="number" name="thalach" min="60" max="220" value="150" required>
+            </label>
+
+            <label class="field">
+              <span>Angine à l’effort</span>
+              <select name="exang" required>
+                <option value="0">Non</option>
+                <option value="1">Oui</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Dépression ST <small>oldpeak</small></span>
+              <input type="number" name="oldpeak" min="0" max="10" step="0.1" value="1.2" required>
+            </label>
+
+            <label class="field">
+              <span>Pente du segment ST</span>
+              <select name="slope" required>
+                <option value="0">Montante</option>
+                <option value="1">Plate</option>
+                <option value="2">Descendante</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Vaisseaux principaux</span>
+              <select name="ca" required>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Résultat thallium</span>
+              <select name="thal" required>
+                <option value="1">Normal</option>
+                <option value="2">Défaut fixe</option>
+                <option value="3">Défaut réversible</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="analyze-button" type="submit">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-5 3 3 5-7"/></svg>
+            Analyser les données
+          </button>
+        </form>
+      </section>
+
+      <aside class="results-column">
+        <section class="result-card" id="comparaison" aria-labelledby="result-title">
+          <div class="section-heading compact">
+            <div>
+              <span class="step">02</span>
+              <h2 id="result-title">Résultat</h2>
+            </div>
+          </div>
+
+          <div class="risk-summary" id="risk-summary">
+            <div class="risk-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v5"/><path d="M12 17h.01"/></svg>
+            </div>
+            <div>
+              <p>Évaluation globale</p>
+              <h3 id="risk-title">Risque élevé</h3>
+            </div>
+            <strong id="risk-score">68%</strong>
+          </div>
+
+          <div class="model-results">
+            <div class="model-row">
+              <div class="model-name">
+                <span class="model-symbol tree"></span>
+                <div>
+                  <strong>Arbre de décision</strong>
+                  <small>Précision : 82%</small>
+                </div>
+              </div>
+              <div class="model-score">
+                <span id="tree-score">71%</span>
+                <div class="progress"><span id="tree-bar" style="width:71%"></span></div>
+              </div>
+            </div>
+
+            <div class="model-row">
+              <div class="model-name">
+                <span class="model-symbol forest"></span>
+                <div>
+                  <strong>Forêt aléatoire</strong>
+                  <small>Précision : 84%</small>
+                </div>
+              </div>
+              <div class="model-score">
+                <span id="forest-score">68%</span>
+                <div class="progress"><span id="forest-bar" style="width:68%"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="confidence">
+            <span>Confiance du modèle</span>
+            <strong id="confidence-score">84%</strong>
+          </div>
+          <div class="confidence-bar"><span id="confidence-bar" style="width:84%"></span></div>
+
+          <p class="disclaimer">
+            Ce résultat est une aide à la décision. Il ne remplace pas l’avis d’un professionnel de santé.
+          </p>
+        </section>
+
+        <section class="metrics-card" id="historique">
+          <div class="metric">
+            <span>Accuracy</span>
+            <strong>84%</strong>
+          </div>
+          <div class="metric">
+            <span>Recall</span>
+            <strong>78%</strong>
+          </div>
+          <div class="metric">
+            <span>F1-score</span>
+            <strong>81%</strong>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
