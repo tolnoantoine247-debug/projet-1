@@ -243,6 +243,108 @@
           </div>
         </section>
       </aside>
+
+      <section class="analytics-section" aria-labelledby="analytics-title">
+        <div class="section-heading analytics-heading">
+          <div>
+            <span class="step">03</span>
+            <h2 id="analytics-title">Analyse du jeu de données</h2>
+          </div>
+          <span class="required-note">Statistiques du modèle enregistré</span>
+        </div>
+
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <p>Distribution</p>
+                <h3>Âge des patients</h3>
+              </div>
+              <span class="chart-unit">303 patients</span>
+            </div>
+            <div class="histogram" aria-label="Histogramme de la répartition des âges">
+              <div class="histogram-y"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+              <div class="histogram-bars">
+                <div class="bar-group"><div class="histogram-bar" style="height:18%"></div><span>29-39</span></div>
+                <div class="bar-group"><div class="histogram-bar" style="height:48%"></div><span>40-49</span></div>
+                <div class="bar-group"><div class="histogram-bar" style="height:88%"></div><span>50-59</span></div>
+                <div class="bar-group"><div class="histogram-bar" style="height:69%"></div><span>60-69</span></div>
+                <div class="bar-group"><div class="histogram-bar" style="height:29%"></div><span>70+</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <p>Importance</p>
+                <h3>Variables influentes</h3>
+              </div>
+              <span class="chart-unit">Forêt aléatoire</span>
+            </div>
+            <div class="feature-chart">
+              <div class="feature-row"><span>thalach</span><div><i style="width:88%"></i></div><strong>18%</strong></div>
+              <div class="feature-row"><span>oldpeak</span><div><i style="width:82%"></i></div><strong>16%</strong></div>
+              <div class="feature-row"><span>cp</span><div><i style="width:75%"></i></div><strong>15%</strong></div>
+              <div class="feature-row"><span>thal</span><div><i style="width:67%"></i></div><strong>13%</strong></div>
+              <div class="feature-row"><span>ca</span><div><i style="width:55%"></i></div><strong>11%</strong></div>
+              <div class="feature-row"><span>age</span><div><i style="width:42%"></i></div><strong>8%</strong></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <p>Évaluation</p>
+                <h3>Matrice de confusion</h3>
+              </div>
+              <span class="chart-unit">Forêt aléatoire</span>
+            </div>
+            <div class="confusion-layout">
+              <div class="axis-label axis-y">Réel</div>
+              <div class="axis-label axis-x">Prédit</div>
+              <div class="confusion-grid">
+                <div class="confusion-cell good" title="Vrai négatif">
+                  <strong>25</strong><span>Vrai négatif</span>
+                </div>
+                <div class="confusion-cell mild" title="Faux positif">
+                  <strong>5</strong><span>Faux positif</span>
+                </div>
+                <div class="confusion-cell mild" title="Faux négatif">
+                  <strong>7</strong><span>Faux négatif</span>
+                </div>
+                <div class="confusion-cell strong" title="Vrai positif">
+                  <strong>24</strong><span>Vrai positif</span>
+                </div>
+              </div>
+              <div class="confusion-axis-x"><span>Absent</span><span>Présent</span></div>
+              <div class="confusion-axis-y"><span>Absent</span><span>Présent</span></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <p>Répartition</p>
+                <h3>Classes de diagnostic</h3>
+              </div>
+              <span class="chart-unit">n = 303</span>
+            </div>
+            <div class="pie-layout">
+              <div class="pie-chart" role="img" aria-label="164 personnes sans maladie et 139 avec maladie">
+                <div class="pie-center">
+                  <strong>303</strong>
+                  <span>patients</span>
+                </div>
+              </div>
+              <div class="pie-legend">
+                <div><span class="legend-dot no-risk"></span><p>Absence de maladie<strong>54%</strong></p></div>
+                <div><span class="legend-dot risk"></span><p>Présence de maladie<strong>46%</strong></p></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
   </main>
 

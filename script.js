@@ -30,7 +30,6 @@ function calculateDemoRisk(formData) {
 }
 
 form.addEventListener("submit", (event) => {
-  event.prevent = true;
   event.preventDefault();
 
   const formData = Object.fromEntries(new FormData(form).entries());
